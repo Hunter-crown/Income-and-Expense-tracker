@@ -1,0 +1,247 @@
+/* ===========================================================
+   Expense Tracker - Stylesheet
+   =========================================================== */
+
+:root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #64748b;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --bg: #f4f6fb;
+    --card-bg: #ffffff;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 30px 20px 60px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar {
+    background: var(--card-bg);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.navbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 20px;
+}
+.brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--text);
+}
+.brand:hover { text-decoration: none; }
+.navbar nav { display: flex; align-items: center; gap: 18px; }
+.navbar-user { color: var(--text-muted); font-size: 0.92rem; }
+.btn-link {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+}
+.alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.alert-danger  { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+/* ---------- Cards / Auth ---------- */
+.auth-card, .form-card {
+    background: var(--card-bg);
+    max-width: 480px;
+    margin: 20px auto;
+    padding: 32px;
+    border-radius: var(--radius);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+.form-card { max-width: 700px; }
+
+.auth-card h1, .form-card h1 {
+    margin-top: 0;
+    font-size: 1.5rem;
+}
+.auth-switch {
+    text-align: center;
+    margin-top: 18px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+/* ---------- Forms ---------- */
+.form-group { margin-bottom: 16px; flex: 1; }
+.form-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+}
+input[type=text], input[type=email], input[type=password],
+input[type=number], input[type=date], input[type=month],
+input[type=file], select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: #fff;
+    color: var(--text);
+}
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+}
+textarea { resize: vertical; }
+.inline-checkbox { font-weight: 400; display: inline-flex; align-items: center; gap: 6px; }
+.inline-checkbox input { width: auto; }
+
+.form-actions { display: flex; gap: 10px; margin-top: 8px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-secondary { background: #e2e8f0; color: var(--text); }
+.btn-secondary:hover { background: #cbd5e1; }
+.btn-block { width: 100%; }
+
+/* ---------- Page head / Dashboard ---------- */
+.page-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+.page-head h1 { margin: 0; font-size: 1.6rem; }
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.card-label { display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; }
+.card-value { display: block; font-size: 1.5rem; font-weight: 700; }
+
+.filter-bar {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    background: var(--card-bg);
+    padding: 16px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+.filter-bar .form-group { margin-bottom: 0; min-width: 160px; flex: none; }
+
+/* ---------- Table ---------- */
+.table-wrapper {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    overflow-x: auto;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+.expense-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+.expense-table th, .expense-table td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+}
+.expense-table th {
+    background: #f8fafc;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+}
+.expense-table tr:last-child td { border-bottom: none; }
+.actions a { margin-right: 12px; font-weight: 600; }
+.text-danger { color: var(--danger); }
+.text-muted { color: var(--text-muted); }
+
+.badge {
+    background: #e0e7ff;
+    color: #3730a3;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.empty-state {
+    background: var(--card-bg);
+    padding: 30px;
+    text-align: center;
+    border-radius: var(--radius);
+    color: var(--text-muted);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+    .navbar-inner { flex-direction: column; gap: 10px; align-items: flex-start; }
+    .page-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+}
